@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+<h1 style="text-align: center;">Add Employee</h1>
+<div style="display: flex; justify-content: space-evenly; margin-top: 50px;">  
+  <div>
+    <img src="https://cdni.iconscout.com/illustration/premium/thumb/login-illustration-svg-download-png-8333958.png" alt="" width="300px">
+  </div>
+  <form class="f1" style="background-color: rgb(215, 223, 250); width: 300px; height: 400px; padding: 20px;">
+    <input id="empId" type="text" placeholder="Employee Id"> <br>
+    <input id="empName" type="text" placeholder="Employee Name"> <br>
+    <input id="empAdd" type="text" placeholder="Employee Address"> <br>
+    <input id="empDesi" type="text" placeholder="Employee Designation"> <br>
+    <input id="empSal" type="text" placeholder="Employee Salary"> <br>
+    <input id="empExp" type="text" placeholder="Employee Experience"> <br>
+    <button type="button" onclick="add()">Add Employee</button>
+  </form>
+
+  <form class="f1" style="background-color: rgb(215, 223, 250); width: 300px; height: 100px; padding: 20px;">
+    <input id="idCheck" type="text" placeholder="Search Id"> <br>
+    <button type="button" onclick="check()">Search</button>
+  </form>
+</div>
+<script>
+  // Global array
+  let empArr = [];
+
+  // Load existing employees from sessionStorage once on page load
+  window.onload = function() {
+      const oldemp = sessionStorage.getItem("empDetail");
+      if (oldemp) {
+          empArr = JSON.parse(oldemp);
+      }
+  }
+
+  function add(){
+      const employeeDetail = {
+          id: empId.value,
+          name: empName.value,
+          add: empAdd.value,
+          desi: empDesi.value,
+          sal: empSal.value,
+          exp: empExp.value
+      }
+
+      if(employeeDetail.id=="" || employeeDetail.name=="" || employeeDetail.add=="" || 
+         employeeDetail.desi=="" || employeeDetail.sal=="" || employeeDetail.exp==""){
+        alert("Type Employee details to Add employee")
+        return;
+      }
+
+      // Add to the global array
+      empArr.push(employeeDetail);
+
+      // Save updated array to sessionStorage
+      sessionStorage.setItem("empDetail", JSON.stringify(empArr));
+
+      alert("Employee added");
+      console.log(empArr);
+  }
+
+  function check(){
+      const givenId = document.getElementById("idCheck").value;
+
+      if(empArr.some(emp => emp.id == givenId)){
+          alert("employee exists");
+      } else {
+          alert("employee not exists");
+      }
+  }
+</script>
+
+
+<style>
+  .f1 input{
+    padding: 10px;
+    margin-bottom: 20px;
+    width: 90%;
+  }
+  .f1 button{
+    width: 100%;
+    padding: 8px;
+    background-color: rgb(172, 172, 250);
+    border: 2px solid rgb(150, 150, 243);
+  }
+  
+</style>
+
+</body>
+</html>
